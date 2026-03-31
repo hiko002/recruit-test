@@ -1,0 +1,207 @@
+/* ══════════════════════════════
+   HERO — Illustration: top-right absolute / Text: bottom-left
+══════════════════════════════ */
+
+.hero {
+  background: var(--bg-white);
+  min-height: 100vh;
+  min-height: 700px;
+  padding-top: 68px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Right: Illustration（絶対配置・画面右上） ── */
+
+.hero-visual {
+  position: absolute;
+  top: 0;           /* 画面の最上部（ヘッダー背後）から */
+  right: 0;         /* 右端ぴったり */
+  width: 62%;
+  max-width: 960px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out) 0.3s;
+}
+
+.hero-visual img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ── Left: Text（コンテナ内・下寄せ） ── */
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100vh - 68px);
+  display: flex;
+  align-items: center;
+  padding-bottom: var(--sp-16);
+  padding-top: var(--sp-10);
+}
+
+.hero-text {
+  max-width: 560px;
+}
+
+.hero-label {
+  font-family: var(--font-en);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--yellow);
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--sp-6);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out) 0.1s;
+}
+
+.hero-label::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--yellow);
+  flex-shrink: 0;
+}
+
+.hero h1 {
+  font-family: var(--font-ja);
+  font-size: clamp(44px, 5.5vw, 74px);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.hero-line {
+  display: block;
+  width: fit-content;
+  background: #ffffff;
+  white-space: nowrap;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.7s var(--ease);
+}
+
+.hero-line.line-1 { transition-delay: 0.2s; }
+.hero-line.line-2 { transition-delay: 0.35s; }
+.hero-line.line-3 { transition-delay: 0.5s; }
+
+.hero h1 .yellow { color: var(--yellow); }
+
+/* h1 直下の装飾ライン */
+.hero-headline-deco {
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: var(--yellow);
+  margin-top: var(--sp-5);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out) 0.5s;
+}
+
+.hero.loaded .hero-headline-deco { opacity: 1; }
+
+.hero-sub {
+  font-family: var(--font-ja);
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  max-width: 440px;
+  margin-top: var(--sp-6);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out) 0.6s;
+}
+
+.hero-cta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  margin-top: var(--sp-10);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out) 0.8s;
+}
+
+/* ── Loaded state ── */
+.hero.loaded .hero-label  { opacity: 1; }
+.hero.loaded .hero-line   { clip-path: inset(0 0% 0 0); }
+.hero.loaded .hero-sub    { opacity: 1; }
+.hero.loaded .hero-cta    { opacity: 1; }
+.hero.loaded .hero-visual { opacity: 1; }
+
+
+/* ══════════════════════════════
+   MARQUEE BAND
+══════════════════════════════ */
+
+.marquee-band {
+  background: var(--yellow);
+  padding: 14px 0;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 0;
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-5);
+  padding: 0 var(--sp-8);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: var(--tracking-wide);
+  white-space: nowrap;
+}
+
+.marquee-sep {
+  color: var(--navy);
+  opacity: 0.4;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .hero-visual { width: 65%; }
+  .hero h1 { font-size: clamp(38px, 5.5vw, 62px); }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding-bottom: var(--sp-16);
+  }
+  .hero-visual {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    max-width: 100%;
+    opacity: 1;
+  }
+  .hero-inner {
+    align-items: flex-start;
+    min-height: auto;
+    padding-bottom: var(--sp-12);
+  }
+  .hero-text { padding-top: var(--sp-8); max-width: 100%; }
+  .hero h1 { font-size: clamp(36px, 9vw, 52px); }
+  .hero-cta { flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,33 @@
+# ============================================
+# Basic認証
+# ============================================
+AuthType Basic
+AuthName "リベシティ採用サイト（プレビュー）"
+AuthUserFile /home/hiko0010/hiko0010.xsrv.jp/public_html/recruit-test/.htpasswd
+Require valid-user
+
+# ============================================
+# 検索エンジン インデックス禁止（noindex）
+# ============================================
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+# ============================================
+# セキュリティヘッダー
+# ============================================
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# ============================================
+# キャッシュ設定（静的ファイル）
+# ============================================
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
